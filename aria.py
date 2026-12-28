@@ -34,8 +34,8 @@ class AriaTextGenerator:
         Returns:
             str: Generated poem
         """
-        title = options.get('title', 'a beautiful theme')
-        tone = options.get('tone', 'reflective')
+        title = options.get('title') or 'a beautiful theme'
+        tone = options.get('tone') or 'reflective'
         style = options.get('style')
         keywords = options.get('keywords')
 
@@ -52,6 +52,7 @@ class AriaTextGenerator:
             prompt += f"\nUse the following keywords: {keywords}"
 
         
+        prompt += "\nWrite only the poem, without questions or remarks."
         return self._ask(prompt)
 
     def generate_text(self, prompt):
