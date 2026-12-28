@@ -12,6 +12,16 @@ class AriaTextGenerator:
             api_key=Config.ARIA_API_KEY
         )
 
+    def _ask(self, prompt):
+        """Send one prompt and return the answer"""
+        response = self.client.chat.completions.create(
+            model=Config.ARIA_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.6,
+            max_tokens=2048
+        )
+        return response.choices[0].message.content.strip()
+
     def generate_poem(self, options, verses=1, language="english"):
         """
         Generate a poem using ARIA
@@ -42,31 +52,7 @@ class AriaTextGenerator:
             prompt += f"\nUse the following keywords: {keywords}"
 
         
-        try:
-            response = self.client.chat.completions.create(
-                model="aria",
-                messages=[
-                    {
-                        "role": "user",
-                        "content": [
-                            {
-                                "type": "text",
-                                "text": prompt
-                            }
-                        ]
-                    }
-                ],
-                stop=["<|im_end|>"],
-                stream=False,
-                temperature=0.6,
-                max_tokens=1024,
-                top_p=1
-            )
-            
-            return response.choices[0].message.content.strip()
-        
-        except Exception as e:
-            raise Exception(f"Failed to generate poem: {str(e)}")
+        return self._ask(prompt)
 
     def generate_text(self, prompt):
         """
@@ -78,28 +64,4 @@ class AriaTextGenerator:
         Returns:
             str: Generated text
         """
-        try:
-            response = self.client.chat.completions.create(
-                model="aria",
-                messages=[
-                    {
-                        "role": "user",
-                        "content": [
-                            {
-                                "type": "text",
-                                "text": prompt
-                            }
-                        ]
-                    }
-                ],
-                stop=["<|im_end|>"],
-                stream=False,
-                temperature=0.6,
-                max_tokens=1024,
-                top_p=1
-            )
-            
-            return response.choices[0].message.content.strip()
-        
-        except Exception as e:
-            raise Exception(f"Failed to generate text: {str(e)}")
+        return self._ask(prompt)

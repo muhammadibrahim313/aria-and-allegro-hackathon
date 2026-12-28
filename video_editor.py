@@ -1,6 +1,6 @@
 import cv2
 import numpy as np
-from moviepy.editor import VideoFileClip, AudioFileClip, concatenate_videoclips
+from moviepy import VideoFileClip, AudioFileClip, concatenate_videoclips
 from pathlib import Path
 
 class VideoEditor:
@@ -84,8 +84,8 @@ class VideoEditor:
                 clips.append(combined_video)
                 current_duration += combined_video.duration
 
-            final_video = concatenate_videoclips(clips).set_duration(audio.duration)
-            final_video = final_video.set_audio(audio)
+            final_video = concatenate_videoclips(clips).with_duration(audio.duration)
+            final_video = final_video.with_audio(audio)
 
             # Export
             print("Exporting final video...")
@@ -93,7 +93,6 @@ class VideoEditor:
                 output_path,
                 codec="libx264",
                 audio_codec="aac",
-                verbose=False,
                 logger=None
             )
             

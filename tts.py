@@ -1,5 +1,7 @@
 from pathlib import Path
 from openai import OpenAI
+from gtts import gTTS
+import re
 from dotenv import load_dotenv
 import os
 
@@ -7,7 +9,8 @@ class TextToSpeech:
     def __init__(self):
         """Initialize the TTS generator with OpenAI client"""
         load_dotenv()
-        self.client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+        key = os.getenv('OPENAI_API_KEY')
+        self.client = OpenAI(api_key=key) if key else None  # without a key, Google's free voice reads
         self.output_dir = Path(__file__).parent / "output"
         self.output_dir.mkdir(exist_ok=True)  # Create output directory if it doesn't exist
 
@@ -26,6 +29,11 @@ class TextToSpeech:
         try:
             speech_file_path = self.output_dir / filename
             
+            if self.client is None:
+                urdu = re.search(r'[\u0600-\u06FF]', text)
+                gTTS(text, lang='ur' if urdu else 'en').save(str(speech_file_path))
+                return speech_file_path
+
             # Make the API call to generate the TTS audio
             response = self.client.audio.speech.create(
                 model="tts-1",

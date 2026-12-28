@@ -1,4 +1,5 @@
 import streamlit as st
+from config import Config
 from pathlib import Path
 import time
 import os
@@ -162,8 +163,8 @@ def main():
                             verses=verses
                         )
                         st.success("Poetry generated successfully!")
-                    except Exception as e:
-                        st.error(f"Error generating poem: {str(e)}")
+                    except Exception:
+                        st.info(Config.AI_OFF)
         
         if st.session_state.generated_poem:
             st.markdown("### Generated Poetry")
@@ -182,8 +183,8 @@ def main():
                             voice=voices[voice]
                         )
                         st.success("Audio generated successfully!")
-                    except Exception as e:
-                        st.error(f"Error generating audio: {str(e)}")
+                    except Exception:
+                        st.info(Config.AI_OFF)
             
             if st.session_state.audio_path:
                 st.audio(str(st.session_state.audio_path))
@@ -220,8 +221,8 @@ def main():
                                 st.success("Video generated successfully!")
                                 st.markdown(get_download_link(video_path, "Download Raw Video"), unsafe_allow_html=True)
                             
-                        except Exception as e:
-                            st.error(f"Error with video: {str(e)}")
+                        except Exception:
+                            st.info(Config.AI_OFF)
         else:
             st.warning("Please generate audio first.")
 
@@ -240,8 +241,8 @@ def main():
                         )
                         st.session_state.final_video_path = final_path
                         st.success("Final video created successfully!")
-                    except Exception as e:
-                        st.error(f"Error creating final video: {str(e)}")
+                    except Exception:
+                        st.info(Config.AI_OFF)
             
             if st.session_state.final_video_path:
                 st.video(str(st.session_state.final_video_path))

@@ -1,4 +1,5 @@
 import streamlit as st
+from config import Config
 from tts import TextToSpeech
 from allegro import VideoGenerator
 from video_downloader import VideoDownloader
@@ -100,8 +101,8 @@ def main():
                 )
                 st.session_state.audio_path = str(audio_path)
                 st.success("Audio generated successfully!")
-            except Exception as e:
-                st.error(f"Error generating audio: {str(e)}")
+            except Exception:
+                st.info(Config.AI_OFF)
     
     # Display audio if available
     if st.session_state.audio_path and os.path.exists(st.session_state.audio_path):
@@ -129,8 +130,8 @@ def main():
                     )
                     st.session_state.video_path = str(video_path)
                     st.success("Video generated successfully!")
-            except Exception as e:
-                st.error(f"Error generating video: {str(e)}")
+            except Exception:
+                st.info(Config.AI_OFF)
     
     # Display video if available
     if st.session_state.video_path and os.path.exists(st.session_state.video_path):

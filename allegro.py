@@ -38,7 +38,7 @@ class VideoGenerator:
         }
 
         try:
-            response = requests.post(url, headers=headers, json=data)
+            response = requests.post(url, headers=headers, json=data, timeout=60)
             response.raise_for_status()
             return response.json().get('data')  # Returns the request ID
         except requests.exceptions.RequestException as e:
@@ -66,7 +66,7 @@ class VideoGenerator:
 
         for attempt in range(max_retries):
             try:
-                response = requests.get(url, headers=headers, params=params)
+                response = requests.get(url, headers=headers, params=params, timeout=60)
                 response.raise_for_status()
                 data = response.json()
                 
@@ -96,6 +96,8 @@ class VideoGenerator:
         Returns:
             tuple: (request_id, video_url if wait_for_completion is True)
         """
+        if not self.api_key:
+            raise Exception('No key for the video service')
         try:
             # Generate the video
             request_id = self.generate_video(prompt)

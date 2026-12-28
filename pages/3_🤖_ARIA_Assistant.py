@@ -1,4 +1,5 @@
 import streamlit as st
+from config import Config
 from aria import AriaTextGenerator
 
 def load_css():
@@ -68,8 +69,8 @@ def main():
                     response = st.session_state.aria.generate_text(prompt)
                     st.markdown(response)
                     st.session_state.messages.append({"role": "assistant", "content": response})
-                except Exception as e:
-                    st.error(f"Error: {str(e)}")
+                except Exception:
+                    st.info(Config.AI_OFF)
 
 if __name__ == "__main__":
     main()
